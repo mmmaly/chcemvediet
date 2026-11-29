@@ -19,7 +19,7 @@ from .shortcuts import render_form, json_form, json_success
 @require_http_methods([u'HEAD', u'GET', u'POST'])
 @transaction.atomic
 @login_required(raise_exception=True)
-def feedback_action(request, inforequest_slug, inforequest_pk, step_idx=None):
+def feedback_action(request, inforequest_pk, inforequest_slug=None, step_idx=None):
     inforequest = (Inforequest.objects
                    .not_closed().owned_by(request.user).get_or_404(pk=inforequest_pk))
 
@@ -33,7 +33,7 @@ def feedback_action(request, inforequest_slug, inforequest_pk, step_idx=None):
 @require_http_methods([u'HEAD', u'GET', u'POST'])
 @transaction.atomic
 @login_required(raise_exception=True)
-def obligee_action(request, inforequest_slug, inforequest_pk, step_idx=None):
+def obligee_action(request, inforequest_pk, inforequest_slug=None, step_idx=None):
     inforequest = (Inforequest.objects
             .not_closed().owned_by(request.user).get_or_404(pk=inforequest_pk))
     inforequestemail = inforequest.inforequestemail_set.undecided().oldest().get_or_none()
@@ -49,7 +49,7 @@ def obligee_action(request, inforequest_slug, inforequest_pk, step_idx=None):
 @require_http_methods([u'HEAD', u'GET', u'POST'])
 @transaction.atomic
 @login_required(raise_exception=True)
-def clarification_response(request, inforequest_slug, inforequest_pk, branch_pk, step_idx=None):
+def clarification_response(request, inforequest_pk, branch_pk, inforequest_slug=None, step_idx=None):
     inforequest = (Inforequest.objects
             .not_closed().owned_by(request.user).get_or_404(pk=inforequest_pk))
     branch = inforequest.branch_set.get_or_404(pk=branch_pk)
@@ -65,7 +65,7 @@ def clarification_response(request, inforequest_slug, inforequest_pk, branch_pk,
 @require_http_methods([u'HEAD', u'GET', u'POST'])
 @transaction.atomic
 @login_required(raise_exception=True)
-def appeal(request, inforequest_slug, inforequest_pk, branch_pk, step_idx=None):
+def appeal(request, inforequest_pk, branch_pk, inforequest_slug=None, step_idx=None):
     inforequest = (Inforequest.objects
             .not_closed().owned_by(request.user).get_or_404(pk=inforequest_pk))
     branch = inforequest.branch_set.get_or_404(pk=branch_pk)
@@ -82,7 +82,7 @@ def appeal(request, inforequest_slug, inforequest_pk, branch_pk, step_idx=None):
 @require_ajax
 @transaction.atomic
 @login_required(raise_exception=True)
-def snooze(request, inforequest_slug, inforequest_pk, branch_pk, action_pk):
+def snooze(request, inforequest_pk, branch_pk, action_pk, inforequest_slug=None):
     inforequest = (Inforequest.objects
             .not_closed().owned_by(request.user).get_or_404(pk=inforequest_pk))
     branch = inforequest.branch_set.get_or_404(pk=branch_pk)
