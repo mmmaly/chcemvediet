@@ -284,3 +284,22 @@ class DetailViewTest(InforequestsTestCaseMixin, ViewTestCaseMixin, TestCase):
         appeal_url = url(u'inforequests:appeal', branch=inforequest.main_branch)
         self.assertTrue(inforequest.can_add_appeal)
         self.assertNotContains(response, u'href="{}"'.format(appeal_url))
+
+class UrlWithoutSlugTest(InforequestsTestCaseMixin, ViewTestCaseMixin, TestCase):
+    u"""
+    Tests that inforequest URLs without the optional slug redirect to the URL with the slug.
+    """
+
+    def test_obligee_action_without_slug_is_redirected(self):
+        inforequest, _, _ = self._create_inforequest_scenario()
+        self._login_user()
+        response = self.client.get(reverse(u'inforequests:obligee_action', args=(inforequest.pk,)))
+        self.assertRedirects(response, reverse(u'inforequests:obligee_action', kwargs=dict(inforequest=inforequest)),
+                fetch_redirect_response=False)
+
+    def test_feedback_action_without_slug_is_redirected(self):
+        inforequest, _, _ = self._create_inforequest_scenario()
+        self._login_user()
+        response = self.client.get(reverse(u'inforequests:feedback_action', args=(inforequest.pk,)))
+        self.assertRedirects(response, reverse(u'inforequests:feedback_action', kwargs=dict(inforequest=inforequest)),
+                fetch_redirect_response=False)

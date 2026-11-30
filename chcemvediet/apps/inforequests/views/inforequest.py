@@ -124,7 +124,7 @@ def inforequest_create(request, draft_pk=None):
     raise SuspiciousOperation()
 
 @require_http_methods([u'HEAD', u'GET'])
-def inforequest_detail(request, inforequest_slug, inforequest_pk):
+def inforequest_detail(request, inforequest_pk, inforequest_slug=None):
     inforequest = (Inforequest.objects.prefetch_detail()
                     .get_or_404(pk=inforequest_pk))
 
